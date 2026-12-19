@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YPISHER ID · Local dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="card dashboard">
+    <header>
+      <p class="eyebrow">YPISHER-ID2 · LOCAL SERVICE</p>
+      <h1>Privacy-first link and sharing tools</h1>
+      <p>Manage campaigns and sessions from the local CLI. This page does not
+        display session tokens, participant data, or fabricated statistics.</p>
+    </header>
+    <nav class="dashboard-grid" aria-label="Available workflows">
+      <section class="dashboard-card">
+        <h2>Campaign links</h2>
+        <p>Visitors see the destination and choose whether to allow an anonymous
+          continue-action count.</p>
+        <p class="muted">Create from CLI option 01.</p>
+      </section>
+      <section class="dashboard-card">
+        <h2>Location sharing</h2>
+        <p>Sharing starts only after participant consent and browser location
+          permission. Participants can stop at any time.</p>
+        <p class="muted">Create from CLI option 04 or Link Generator.</p>
+      </section>
+      <section class="dashboard-card">
+        <h2>Screen sharing</h2>
+        <p>The participant selects a screen in the browser and can stop sharing
+          immediately. Screenshots require separate approval.</p>
+        <p class="muted">Create from CLI option 13.</p>
+      </section>
+    </nav>
+    <footer class="dashboard-footer">
+      <a href="{{ url_for('health') }}">Check service health</a>
+      <span>Local development service · no operator dashboard data is exposed</span>
+    </footer>
+  </main>
+</body>
+</html>

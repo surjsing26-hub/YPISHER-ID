@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screen-sharing permission · YPISHER ID</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/screen-sharing.js') }}" defer></script>
+</head>
+<body>
+  <main class="card" id="screen-share-app"
+        data-token="{{ token }}" data-role="share" data-status="{{ session.share_status }}" data-stun="{{ stun_url }}">
+    <nav class="page-nav"><a href="{{ url_for('home') }}">YPISHER home</a></nav>
+    <p class="eyebrow">LIVE SCREEN SHARING · PARTICIPANT CONSENT REQUIRED</p>
+    <h1>Share only what you choose</h1>
+    <p>Only continue if you trust the person who sent this invitation. When you
+      choose to start, your browser will show its standard screen/window picker.
+      Sharing begins only after you select a source and approve the browser prompt.</p>
+    <p>The authorized viewer can see the selected screen live. No video is
+      recorded. Each screenshot request requires your separate approval and an
+      approved image is saved on the session host. Stop sharing here or in your
+      browser's sharing indicator at any time.</p>
+    <p class="muted">WebRTC sends video directly to the viewer. Connection
+      setup temporarily relays network-candidate details through the session
+      service; a configured STUN provider may also see connection metadata.</p>
+    <p>Session expires at <time>{{ session.expires_at }}</time>. The service
+      does not ask for passwords or private credentials.</p>
+    <p class="status" id="status" aria-live="polite">
+      {% if session.share_status == "pending" %}Not sharing. Nothing is being captured.{% endif %}
+      {% if session.share_status == "sharing" %}This session is already active. Reloading will not restart capture.{% endif %}
+      {% if session.share_status == "stopped" %}This session was stopped.{% endif %}
+      {% if session.share_status == "expired" %}This session has expired.{% endif %}
+    </p>
+    {% if session.share_status == "pending" %}
+      <button id="start-sharing" type="button">Choose screen/window and start</button>
+      <p class="muted">Your browser's normal screen-capture permission is required.</p>
+    {% endif %}
+    {% if session.share_status in ("pending", "sharing") %}
+      <div class="sharing-indicator" id="sharing-indicator" hidden>
+        SCREEN SHARE ACTIVE · VIEWER CONNECTED ONLY BY PRIVATE INVITATION
+      </div>
+      <video id="capture-source" autoplay muted playsinline hidden></video>
+      <button id="stop-sharing" class="secondary" type="button">STOP SHARING NOW</button>
+      <section id="screenshot-request" class="request-box" hidden
+               role="group" aria-labelledby="screenshot-request-heading">
+        <h2 id="screenshot-request-heading">Screenshot approval requested</h2>
+        <p id="screenshot-request-text"></p>
+        <p class="muted">Approving captures one frame and saves it on the session host.
+          Declining sends no image.</p>
+        <button id="approve-screenshot" type="button">Approve and save this screenshot</button>
+        <button id="deny-screenshot" class="secondary" type="button">Decline</button>
+      </section>
+    {% endif %}
+    <p class="error" id="error" role="alert"></p>
+  </main>
+</body>
+</html>

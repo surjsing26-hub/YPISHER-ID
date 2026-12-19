@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Authorized screen viewer · YPISHER ID</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/screen-sharing.js') }}" defer></script>
+</head>
+<body>
+  <main class="card viewer-card" id="screen-share-app"
+        data-token="{{ token }}" data-role="viewer" data-stun="{{ stun_url }}">
+    <nav class="page-nav"><a href="{{ url_for('home') }}">YPISHER home</a></nav>
+    <p class="eyebrow">AUTHORIZED LIVE SCREEN VIEWER</p>
+    <h1>Shared screen</h1>
+    <p>Live video is sent directly from the participant's browser. The
+      participant controls screen selection, can stop sharing at any time, and
+      must approve each screenshot separately.</p>
+    <p class="muted">WebRTC connection setup uses temporary network-candidate
+      signaling through the session service. A configured STUN provider may
+      see connection metadata.</p>
+    <p class="status" id="status" aria-live="polite">
+      {% if session.share_status == "pending" %}Waiting for the participant to choose a screen.{% endif %}
+      {% if session.share_status == "sharing" %}The participant is sharing. Connecting…{% endif %}
+      {% if session.share_status == "stopped" %}This session was stopped.{% endif %}
+      {% if session.share_status == "expired" %}This session has expired.{% endif %}
+    </p>
+    <video id="remote-screen" autoplay playsinline controls aria-label="Participant's shared screen"></video>
+    <button id="take-screenshot" type="button" disabled>Request approved screenshot</button>
+    <p class="muted" id="screenshot-status" aria-live="polite">The participant will see and decide on each request.</p>
+    <p class="error" id="error" role="alert"></p>
+  </main>
+</body>
+</html>

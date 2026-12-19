@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voluntary location sharing · YPISHER ID</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/location.js') }}" defer></script>
+</head>
+<body>
+  <main class="card" id="location-app" data-token="{{ session.token }}" data-status="{{ session.status }}">
+    <nav class="page-nav"><a href="{{ url_for('home') }}">YPISHER home</a></nav>
+    <p class="eyebrow">OPTIONAL LOCATION SHARING</p>
+    <h1>Your location, your choice</h1>
+    {% if session.destination %}
+      <p>This link wraps the destination below; it does not add code to that
+        website. Location sharing is optional. Your coordinates are sent to the
+        session owner only after you consent here and grant your browser's
+        location permission.</p>
+      <p class="destination"><strong>Destination:</strong><br>
+        <a href="{{ session.destination }}" target="_blank" rel="noopener noreferrer">
+          {{ session.destination }}
+        </a>
+      </p>
+      <p>Open the destination in a new tab to keep this sharing page available.
+        Choose “Continue without sharing” to stop or decline sharing and open
+        the destination in this tab.</p>
+    {% else %}
+      <p>Only share if you trust the person who gave you this link. If you consent,
+        your browser will ask permission and YPISHER ID will send your latitude,
+        longitude, accuracy, and update times to the session owner. Coordinates are
+        retained only while this session is active and are erased when sharing stops
+        or the session expires.</p>
+    {% endif %}
+    <p>Sharing ends automatically at <time>{{ session.expires_at }}</time>.
+      Your IP address and browser details are not stored by this application.</p>
+    <p class="status" id="status">
+      {% if session.status == "pending" %}Location has not been shared.{% endif %}
+      {% if session.status == "sharing" %}Sharing is active.{% endif %}
+      {% if session.status == "revoked" %}This session was stopped.{% endif %}
+      {% if session.status == "expired" %}This session has expired.{% endif %}
+    </p>
+    {% if session.status == "pending" %}
+      <button id="start-sharing" type="button">I consent — start sharing</button>
+      <p class="muted">Your browser's standard location permission is still required.</p>
+    {% endif %}
+    <section id="location-output" aria-live="polite" hidden>
+      <p>Latitude: <span id="latitude">—</span></p>
+      <p>Longitude: <span id="longitude">—</span></p>
+      <p>Accuracy: <span id="accuracy">—</span></p>
+      <p>Last update: <time id="updated-at">—</time></p>
+    </section>
+    {% if session.status in ("pending", "sharing") %}
+      <button id="stop-sharing" class="secondary" type="button">STOP SHARING</button>
+    {% endif %}
+    {% if session.destination %}
+      <form method="post" action="{{ url_for('location_continue', token=session.token) }}">
+        <button class="secondary" type="submit">Continue to destination without sharing</button>
+      </form>
+    {% endif %}
+    <p class="error" id="error" role="alert"></p>
+  </main>
+</body>
+</html>

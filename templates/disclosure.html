@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before you continue · YPISHER ID</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <nav class="page-nav"><a href="{{ url_for('home') }}">YPISHER home</a></nav>
+    <p class="eyebrow">DISCLOSED CAMPAIGN LINK</p>
+    <h1>Before you continue</h1>
+    <p>This link leads to the destination shown below. YPISHER ID does not collect
+      your IP address, browser details, referrer, or GPS location.</p>
+    <p>If you choose to allow it, the campaign owner records one anonymous
+      continue action and its timestamp. This is not a unique-visitor count.</p>
+    <p class="destination"><strong>Destination:</strong><br>
+      <a href="{{ link.destination }}" rel="noopener noreferrer">{{ link.destination }}</a>
+    </p>
+    <form method="post" action="{{ url_for('continue_link', token=link.token) }}">
+      <label class="check"><input type="checkbox" name="analytics_consent" value="yes">
+        Allow the anonymous campaign click count described above.</label>
+      <p class="muted">Leave it unchecked to continue without analytics.</p>
+      <button type="submit">Continue to destination</button>
+    </form>
+  </main>
+</body>
+</html>

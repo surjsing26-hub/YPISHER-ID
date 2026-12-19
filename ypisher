@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+VENV_PYTHON="$PROJECT_DIR/.venv/bin/python"
+
+if [[ ! -x "$VENV_PYTHON" ]]; then
+  echo "YPISHER is not installed. Run: bash \"$PROJECT_DIR/install.sh\"" >&2
+  exit 1
+fi
+
+if ! "$VENV_PYTHON" -c 'import flask, rich, colorama' >/dev/null 2>&1; then
+  echo "YPISHER dependencies are missing or damaged. Run: bash \"$PROJECT_DIR/install.sh\"" >&2
+  exit 1
+fi
+
+if ! "$VENV_PYTHON" -c 'import database; database.initialize()'; then
+  echo "Database initialization failed. Check the configured data-directory permissions." >&2
+  exit 1
+fi
+
+exec "$VENV_PYTHON" "$PROJECT_DIR/main.py" "$@"
